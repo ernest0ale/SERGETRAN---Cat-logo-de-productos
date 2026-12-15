@@ -4,8 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SERGETRAN - Catálogo Oficial de Lubricantes, Baterías y Filtros</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome para iconos -->
@@ -14,59 +12,1725 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        sgtBlue: '#004282',
-                        sgtDarkBlue: '#002b56',
-                        sgtGold: '#eab308',
-                        sgtGoldDark: '#ca8a04',
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* Estilos personalizados mínimos para scrollbars y transiciones */
+        /* =====================================================================
+           VARIABLES Y RESET GLOBAL
+           ===================================================================== */
+        :root {
+            --sgt-blue: #004282;
+            --sgt-dark-blue: #002b56;
+            --sgt-gold: #eab308;
+            --sgt-gold-dark: #ca8a04;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-200: #a7f3d0;
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-800: #065f46;
+            --amber-50: #fffbeb;
+            --amber-500: #f59e0b;
+            --amber-600: #d97706;
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-800: #1e40af;
+            --red-50: #fef2f2;
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+            --yellow-400: #facc15;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-800);
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        ::selection {
+            background-color: var(--sgt-blue);
+            color: #ffffff;
+        }
+
+        /* Scrollbars personalizados */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: var(--slate-100);
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: var(--slate-300);
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: var(--slate-400);
         }
+
         .leaflet-container {
             z-index: 10 !important;
         }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img, svg {
+            display: block;
+        }
+
+        /* Utilidades generales */
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .flex-grow { flex-grow: 1; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .items-baseline { align-items: baseline; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .justify-end { justify-content: flex-end; }
+        .flex-wrap { flex-wrap: wrap; }
+        .gap-1 { gap: 0.25rem; }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-3\.5 { gap: 0.875rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-8 { gap: 2rem; }
+        .gap-10 { gap: 2.5rem; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-y-auto { overflow-y: auto; }
+        .overflow-x-auto { overflow-x: auto; }
+        .cursor-pointer { cursor: pointer; }
+        .shrink-0 { flex-shrink: 0; }
+        .leading-none { line-height: 1; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+        .leading-tight { line-height: 1.25; }
+        .uppercase { text-transform: uppercase; }
+        .italic { font-style: italic; }
+        .line-through { text-decoration: line-through; }
+        .underline { text-decoration: underline; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-full { border-radius: 9999px; }
+        .shadow-xs { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+        .shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06); }
+        .shadow-md { box-shadow: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06); }
+        .shadow-lg { box-shadow: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05); }
+        .shadow-xl { box-shadow: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04); }
+        .shadow-2xl { box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
+        .transition-all { transition: all 0.2s ease; }
+        .transition-colors { transition: color 0.2s ease, background-color 0.2s ease; }
+        .transition-transform { transition: transform 0.3s ease; }
+        .transition-opacity { transition: opacity 0.3s ease; }
+        .duration-300 { transition-duration: 0.3s; }
+        .ease-in-out { transition-timing-function: ease-in-out; }
+        .pointer-events-none { pointer-events: none; }
+        .opacity-0 { opacity: 0; }
+        .opacity-10 { opacity: 0.1; }
+        .opacity-85 { opacity: 0.85; }
+        .z-10 { z-index: 10; }
+        .z-40 { z-index: 40; }
+        .z-50 { z-index: 50; }
+        .transform { transform: translateZ(0); }
+        .backdrop-blur-md { backdrop-filter: blur(12px); }
+        .backdrop-blur-xs { backdrop-filter: blur(2px); }
+
+        /* =====================================================================
+           LAYOUT GENERAL
+           ===================================================================== */
+        .max-w-7xl {
+            max-width: 80rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+        .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-auto { margin-top: auto; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-7 { margin-bottom: 1.75rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+        .ml-1 { margin-left: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pt-3 { padding-top: 0.75rem; }
+        .pt-5 { padding-top: 1.25rem; }
+        .pt-6 { padding-top: 1.5rem; }
+        .pb-2 { padding-bottom: 0.5rem; }
+        .pb-3 { padding-bottom: 0.75rem; }
+        .p-1 { padding: 0.25rem; }
+        .p-1\.5 { padding: 0.375rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3\.5 { padding: 0.875rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .p-8 { padding: 2rem; }
+        .p-12 { padding: 3rem; }
+        .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+
+        /* =====================================================================
+           HEADER / NAVBAR
+           ===================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--slate-200);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .mobile-menu-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background-color: var(--slate-100);
+            color: var(--slate-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+        .mobile-menu-btn:hover {
+            background-color: var(--slate-200);
+        }
+        .mobile-menu-btn:active {
+            transform: scale(0.95);
+        }
+        .mobile-menu-btn i {
+            font-size: 1.125rem;
+        }
+        .logo-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+        .logo-btn:focus {
+            outline: none;
+        }
+        .logo-box {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            background-color: #ffffff;
+            border: 1px solid var(--slate-100);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.25rem;
+        }
+        .logo-box svg {
+            width: 100%;
+            height: 100%;
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--sgt-blue);
+            display: block;
+            line-height: 1;
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(241,245,249,0.8);
+            padding: 0.375rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(226,232,240,0.7);
+        }
+        .nav-link {
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--slate-600);
+        }
+        .nav-link:hover {
+            color: var(--slate-900);
+        }
+        .nav-link.active {
+            background-color: var(--sgt-blue);
+            color: #ffffff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .cart-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            background-color: var(--sgt-blue);
+            color: #ffffff;
+            padding: 0.625rem 1rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,66,130,0.2);
+            transition: all 0.2s ease;
+        }
+        .cart-btn:hover {
+            background-color: var(--sgt-dark-blue);
+        }
+        .cart-btn:active {
+            transform: scale(0.95);
+        }
+        .cart-btn i {
+            font-size: 1.125rem;
+        }
+        .cart-btn-label {
+            display: none;
+        }
+        .cart-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            background-color: var(--sgt-gold);
+            color: var(--slate-900);
+            border-radius: 9999px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .mobile-menu-drawer {
+            background-color: #ffffff;
+            border-top: 1px solid var(--slate-200);
+            padding: 0.75rem 1rem;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        .mobile-nav-link {
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--slate-700);
+            transition: background-color 0.2s ease;
+        }
+        .mobile-nav-link:hover {
+            background-color: var(--slate-100);
+        }
+        .mobile-nav-link.active {
+            background-color: var(--sgt-blue);
+            color: #ffffff;
+        }
+        .mobile-nav-link i {
+            width: 1.25rem;
+            text-align: center;
+        }
+
+        /* =====================================================================
+           PAGE: INICIO
+           ===================================================================== */
+        .hero-section {
+            background: linear-gradient(135deg, var(--sgt-dark-blue) 0%, var(--sgt-blue) 50%, #1e40af 100%);
+            color: #ffffff;
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: radial-gradient(#eab308 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+        .hero-inner {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2.5rem;
+        }
+        .hero-content {
+            max-width: 42rem;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.875rem;
+            border-radius: 9999px;
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--sgt-gold);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+        .hero-text {
+            color: #dbeafe;
+            font-size: 0.875rem;
+            line-height: 1.625;
+            margin-bottom: 1.75rem;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+        }
+        .btn-gold {
+            background-color: var(--sgt-gold);
+            color: var(--slate-900);
+            font-weight: 800;
+            padding: 0.875rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+        .btn-gold:hover {
+            background-color: var(--yellow-400);
+        }
+        .btn-gold:active {
+            transform: scale(0.95);
+        }
+        .btn-glass {
+            background-color: rgba(255,255,255,0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.25);
+            font-weight: 700;
+            padding: 0.875rem 1.5rem;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+        .btn-glass:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        .btn-glass:active {
+            transform: scale(0.95);
+        }
+
+        .offers-card {
+            background-color: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 28rem;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.1);
+        }
+        .offers-title {
+            color: var(--sgt-gold);
+            font-weight: 800;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .offers-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: #eff6ff;
+        }
+        .offers-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .offers-list i {
+            color: var(--emerald-400);
+            margin-top: 0.125rem;
+            font-size: 1rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 42rem;
+            margin: 0 auto 2.5rem;
+        }
+        .section-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--sgt-blue);
+            background-color: var(--blue-50);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            display: inline-block;
+        }
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-top: 0.5rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        .step-card {
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--slate-200);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .step-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .step-icon.blue { background-color: var(--blue-50); color: var(--sgt-blue); }
+        .step-icon.amber { background-color: var(--amber-50); color: var(--amber-600); }
+        .step-icon.green { background-color: var(--emerald-50); color: var(--emerald-600); }
+        .step-card h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-bottom: 0.5rem;
+        }
+        .step-card p {
+            font-size: 0.875rem;
+            color: var(--slate-600);
+            line-height: 1.625;
+        }
+
+        /* =====================================================================
+           PAGE: CATÁLOGO
+           ===================================================================== */
+        .catalog-header h1 {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+        .catalog-header p {
+            font-size: 0.875rem;
+            color: var(--slate-500);
+            margin-top: 0.25rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .category-filters {
+            display: flex;
+            overflow-x: auto;
+            gap: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .cat-btn {
+            padding: 0.625rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #ffffff;
+            color: var(--slate-600);
+            border: 1px solid var(--slate-200);
+        }
+        .cat-btn:hover {
+            background-color: var(--slate-100);
+        }
+        .cat-btn.active {
+            background-color: var(--sgt-blue);
+            color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-color: transparent;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+        .search-box i {
+            position: absolute;
+            left: 0.875rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--slate-400);
+            font-size: 0.875rem;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 0.625rem 1rem 0.625rem 2.5rem;
+            background-color: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,66,130,0.15);
+            border-color: var(--sgt-blue);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            border: 1px solid rgba(226,232,240,0.9);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+        }
+        .product-visual {
+            cursor: pointer;
+            position: relative;
+            background: linear-gradient(to bottom, var(--slate-100), var(--slate-50));
+            padding: 1.25rem 1rem 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--slate-100);
+        }
+        .product-badge {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 0.5rem;
+            background-color: rgba(255,255,255,0.9);
+            backdrop-filter: blur(2px);
+            border: 1px solid var(--slate-200);
+            font-size: 0.6875rem;
+            font-weight: 700;
+            color: var(--slate-700);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .product-eye {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.5rem;
+            background-color: rgba(255,255,255,0.9);
+            border: 1px solid var(--slate-200);
+            color: var(--slate-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .product-card:hover .product-eye {
+            color: var(--sgt-blue);
+        }
+        .product-illustration-wrap {
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover .product-illustration-wrap {
+            transform: scale(1.05);
+        }
+        .product-illustration-wrap svg {
+            width: 100%;
+            height: 11rem;
+            filter: drop-shadow(0 4px 3px rgba(0,0,0,0.07));
+        }
+
+        .product-info {
+            padding: 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-title {
+            cursor: pointer;
+            font-size: 1.125rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            line-height: 1.375;
+            margin-bottom: 0.375rem;
+            transition: color 0.2s ease;
+        }
+        .product-title:hover {
+            color: var(--sgt-blue);
+        }
+        .product-desc {
+            font-size: 0.875rem;
+            color: var(--slate-500);
+            line-height: 1.625;
+            margin-bottom: 0.75rem;
+        }
+        .product-wholesale {
+            background-color: rgba(239,246,255,0.7);
+            border: 1px solid var(--blue-100);
+            border-radius: 0.75rem;
+            padding: 0.625rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        .product-wholesale i {
+            color: var(--sgt-blue);
+            font-size: 0.75rem;
+            margin-top: 0.125rem;
+        }
+        .product-wholesale span {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--slate-700);
+            line-height: 1.25;
+        }
+
+        .product-footer {
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--slate-100);
+        }
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        .price-label {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--slate-400);
+            display: block;
+        }
+        .price-value-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.375rem;
+        }
+        .price-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+        .price-currency {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--slate-500);
+        }
+        .ficha-link {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--sgt-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: all 0.2s ease;
+        }
+        .ficha-link:hover {
+            text-decoration: underline;
+        }
+        .ficha-link i {
+            font-size: 0.625rem;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            background-color: var(--sgt-blue);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.875rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .add-btn:hover {
+            background-color: var(--sgt-dark-blue);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+        }
+        .add-btn:active {
+            transform: scale(0.98);
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background-color: var(--slate-100);
+            border: 2px solid var(--sgt-blue);
+            border-radius: 0.75rem;
+            padding: 0.25rem;
+        }
+        .qty-btn {
+            width: 2.75rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            font-weight: 800;
+            font-size: 1.125rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .qty-btn.minus {
+            background-color: #ffffff;
+            color: var(--slate-800);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .qty-btn.minus:hover {
+            background-color: var(--red-50);
+            color: var(--red-600);
+        }
+        .qty-btn.plus {
+            background-color: var(--sgt-blue);
+            color: #ffffff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .qty-btn.plus:hover {
+            background-color: var(--sgt-dark-blue);
+        }
+        .qty-btn:active {
+            transform: scale(0.95);
+        }
+        .qty-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .qty-number {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--sgt-blue);
+            line-height: 1;
+        }
+        .qty-label {
+            font-size: 0.625rem;
+            font-weight: 600;
+            color: var(--slate-500);
+            text-transform: uppercase;
+            margin-top: 0.125rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            border: 1px solid var(--slate-200);
+        }
+        .empty-state-icon {
+            width: 4rem;
+            height: 4rem;
+            background-color: var(--slate-100);
+            color: var(--slate-400);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+        .empty-state h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--slate-800);
+        }
+        .empty-state p {
+            color: var(--slate-500);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        /* =====================================================================
+           PRODUCT DETAIL VIEW
+           ===================================================================== */
+        .back-btn {
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #ffffff;
+            border: 1px solid var(--slate-200);
+            color: var(--slate-700);
+            font-weight: 700;
+            font-size: 0.875rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            background-color: var(--slate-100);
+        }
+
+        .detail-card {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            border: 1px solid var(--slate-200);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+        .detail-image-col {
+            background: linear-gradient(to bottom, var(--slate-100), var(--slate-50));
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--slate-200);
+            position: relative;
+        }
+        .detail-badge {
+            align-self: flex-start;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.75rem;
+            background-color: #ffffff;
+            border: 1px solid var(--slate-200);
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--sgt-blue);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            margin-bottom: 1rem;
+        }
+        .detail-illustration-wrap {
+            width: 100%;
+            max-width: 20rem;
+            margin: auto 0;
+        }
+        .detail-illustration-wrap svg {
+            width: 100%;
+            height: 16rem;
+            filter: drop-shadow(0 4px 3px rgba(0,0,0,0.07));
+        }
+
+        .detail-info-col {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        .detail-title {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+        .detail-desc {
+            font-size: 1rem;
+            color: var(--slate-600);
+            line-height: 1.625;
+            margin-bottom: 1.5rem;
+        }
+        .detail-specs-box {
+            background-color: var(--slate-50);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            border: 1px solid rgba(226,232,240,0.8);
+            margin-bottom: 1.5rem;
+        }
+        .detail-specs-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-800);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .detail-specs-title i {
+            color: var(--sgt-blue);
+        }
+        .detail-specs-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--slate-700);
+        }
+        .detail-specs-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.625rem;
+        }
+        .detail-specs-list i {
+            color: var(--sgt-blue);
+            margin-top: 0.25rem;
+            font-size: 0.75rem;
+        }
+
+        .detail-contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.75rem;
+            color: var(--slate-500);
+        }
+        .detail-contact-row span {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+        .detail-contact-row i.fa-location-dot { color: var(--sgt-blue); }
+        .detail-contact-row i.fa-whatsapp { color: var(--emerald-600); }
+
+        .detail-buy-row {
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--slate-200);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .detail-price-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--slate-400);
+            display: block;
+        }
+        .detail-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+        .detail-price {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+        .detail-currency {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--slate-500);
+        }
+        .detail-qty-wrap {
+            width: 100%;
+        }
+
+        /* =====================================================================
+           PAGE: CONTÁCTANOS
+           ===================================================================== */
+        .contact-page {
+            background-color: #ffffff;
+            padding: 2.5rem 0;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        .contact-info h1 {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-top: 0.5rem;
+        }
+        .contact-info > p {
+            color: var(--slate-600);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            line-height: 1.625;
+        }
+        .contact-box {
+            background-color: var(--slate-50);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(226,232,240,0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.875rem;
+        }
+        .contact-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+            font-size: 1.125rem;
+        }
+        .contact-icon.blue { background-color: rgba(0,66,130,0.1); color: var(--sgt-blue); }
+        .contact-icon.green { background-color: rgba(16,185,129,0.1); color: var(--emerald-600); }
+        .contact-icon.amber { background-color: rgba(245,158,11,0.1); color: var(--amber-600); }
+        .contact-item h4 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--slate-400);
+            letter-spacing: 0.05em;
+        }
+        .contact-item p {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--slate-800);
+            margin-top: 0.125rem;
+        }
+        .contact-item a {
+            font-size: 0.875rem;
+            font-weight: 800;
+            color: var(--emerald-700);
+            display: inline-block;
+            margin-top: 0.125rem;
+        }
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .wa-cta-btn {
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            border-radius: 0.75rem;
+            background-color: var(--emerald-600);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.875rem;
+            box-shadow: 0 10px 15px rgba(5,150,105,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+            transition: all 0.2s ease;
+        }
+        .wa-cta-btn:hover {
+            background-color: var(--emerald-700);
+        }
+        .wa-cta-btn i {
+            font-size: 1.25rem;
+        }
+
+        .map-wrapper {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--slate-200);
+            background-color: var(--slate-100);
+            position: relative;
+        }
+        #leafletMap {
+            width: 100%;
+            height: 360px;
+        }
+
+        /* =====================================================================
+           FOOTER
+           ===================================================================== */
+        .site-footer {
+            background-color: var(--slate-900);
+            color: var(--slate-400);
+            padding: 2rem 0;
+            border-top: 1px solid var(--slate-800);
+            margin-top: auto;
+        }
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.875rem;
+        }
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer-brand strong {
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.02em;
+        }
+        .footer-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer-location i {
+            color: var(--sgt-gold);
+        }
+
+        /* =====================================================================
+           CARRITO (DRAWER)
+           ===================================================================== */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15,23,42,0.6);
+            backdrop-filter: blur(2px);
+            z-index: 50;
+            transition: opacity 0.3s ease;
+        }
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 100%;
+            max-width: 28rem;
+            background-color: #ffffff;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            z-index: 50;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+        .cart-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--slate-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--slate-50);
+        }
+        .cart-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .cart-icon-box {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background-color: var(--sgt-blue);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-header h2 {
+            font-size: 1.125rem;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+        .cart-header p {
+            font-size: 0.75rem;
+            color: var(--slate-500);
+        }
+        .cart-close-btn {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.75rem;
+            background-color: #ffffff;
+            border: 1px solid var(--slate-200);
+            color: var(--slate-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .cart-close-btn:hover {
+            color: var(--slate-800);
+            background-color: var(--slate-100);
+        }
+        .cart-close-btn i {
+            font-size: 1.125rem;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .cart-empty {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        .cart-empty-icon {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 1rem;
+            background-color: var(--slate-100);
+            color: var(--slate-400);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .cart-empty h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--slate-800);
+        }
+        .cart-empty p {
+            font-size: 0.875rem;
+            color: var(--slate-500);
+            margin-top: 0.25rem;
+            max-width: 20rem;
+        }
+
+        .cart-item {
+            background-color: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 1rem;
+            padding: 0.875rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .cart-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .cart-item-name {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--slate-900);
+            line-height: 1.375;
+        }
+        .cart-item-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+        }
+        .cart-item-unit {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--slate-500);
+        }
+        .cart-item-discount {
+            font-size: 0.625rem;
+            font-weight: 700;
+            background-color: var(--emerald-100);
+            color: var(--emerald-800);
+            padding: 0.125rem 0.5rem;
+            border-radius: 0.375rem;
+        }
+        .cart-item-remove {
+            color: var(--slate-400);
+            padding: 0.25rem;
+            transition: color 0.2s ease;
+        }
+        .cart-item-remove:hover {
+            color: var(--red-500);
+        }
+        .cart-item-remove i {
+            font-size: 0.875rem;
+        }
+        .cart-item-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--slate-100);
+        }
+        .cart-qty-ctrl {
+            display: flex;
+            align-items: center;
+            background-color: var(--slate-100);
+            border-radius: 0.75rem;
+            padding: 0.25rem;
+            border: 1px solid var(--slate-200);
+        }
+        .cart-qty-btn {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.5rem;
+            font-weight: 800;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+        .cart-qty-btn.minus {
+            background-color: #ffffff;
+            color: var(--slate-800);
+        }
+        .cart-qty-btn.minus:hover {
+            background-color: var(--red-50);
+            color: var(--red-600);
+        }
+        .cart-qty-btn.plus {
+            background-color: var(--sgt-blue);
+            color: #ffffff;
+        }
+        .cart-qty-btn.plus:hover {
+            background-color: var(--sgt-dark-blue);
+        }
+        .cart-qty-number {
+            width: 2.25rem;
+            text-align: center;
+            font-size: 0.875rem;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+        .cart-item-total-wrap {
+            text-align: right;
+        }
+        .cart-item-old-total {
+            font-size: 0.6875rem;
+            text-decoration: line-through;
+            color: var(--slate-400);
+            display: block;
+        }
+        .cart-item-total {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            background-color: var(--slate-50);
+            border-top: 1px solid var(--slate-200);
+        }
+        .savings-banner {
+            margin-bottom: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.75rem;
+            background-color: var(--emerald-50);
+            border: 1px solid var(--emerald-200);
+            color: var(--emerald-800);
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .savings-banner i {
+            color: var(--emerald-600);
+            font-size: 0.875rem;
+        }
+        .cart-divider {
+            border: none;
+            border-top: 2px solid var(--slate-200);
+            margin-bottom: 1rem;
+        }
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.25rem;
+        }
+        .cart-total-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--slate-600);
+        }
+        .cart-total-container {
+            text-align: right;
+        }
+        .cart-total-amount {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+        .cart-total-currency {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--slate-500);
+            margin-left: 0.25rem;
+        }
+        .cart-total-cup {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--sgt-blue);
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            border-radius: 0.75rem;
+            background-color: var(--emerald-600);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 10px 15px rgba(5,150,105,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.2s ease;
+        }
+        .checkout-btn:hover:not(:disabled) {
+            background-color: var(--emerald-700);
+        }
+        .checkout-btn:disabled {
+            background-color: var(--slate-300);
+            cursor: not-allowed;
+        }
+        .checkout-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        .checkout-btn i {
+            font-size: 1.5rem;
+        }
+
+        /* =====================================================================
+           TOAST
+           ===================================================================== */
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background-color: var(--slate-900);
+            color: #ffffff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.1);
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+        .toast i {
+            color: var(--emerald-400);
+        }
+
+        /* =====================================================================
+           MEDIA QUERIES (RESPONSIVE)
+           ===================================================================== */
+        @media (min-width: 640px) {
+            .logo-box { width: 3rem; height: 3rem; }
+            .logo-text { font-size: 1.5rem; }
+            .cart-btn-label { display: inline; }
+            .hero-title { font-size: 2.5rem; }
+            .hero-text { font-size: 1rem; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .catalog-header h1 { font-size: 2rem; }
+            .steps-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-inner { flex-direction: row; }
+            #leafletMap { height: 440px; }
+            .contact-grid { gap: 2rem; }
+            .detail-image-col { padding: 3rem; }
+            .detail-info-col { padding: 2.5rem; }
+            .filter-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+            .search-box { width: 20rem; }
+            .cart-drawer { width: 28rem; }
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-btn { display: none; }
+            .desktop-nav { display: flex; }
+            .mobile-menu-drawer { display: none !important; }
+            .hero-inner { flex-direction: row; }
+            .hero-content { text-align: left; }
+            .hero-actions { justify-content: flex-start; }
+            .detail-grid { grid-template-columns: 5fr 7fr; }
+            .detail-image-col { border-bottom: none; border-right: 1px solid var(--slate-200); }
+            .detail-buy-row { flex-direction: row; align-items: center; justify-content: space-between; }
+            .detail-qty-wrap { width: 16rem; }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(3, 1fr); }
+            .contact-grid { grid-template-columns: 5fr 7fr; }
+            .hero-section { padding: 4rem 0; }
+            .contact-page { padding: 3.5rem 0; }
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sgtBlue selection:text-white flex flex-col min-h-screen">
+<body>
 
     <!-- Navbar Fijo Superior -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <header class="site-header">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Izquierda: Botón Menú Móvil (a la izquierda del logo) + Logo SERGETRAN -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                    <button onclick="toggleMobileMenu()" aria-label="Abrir menú de navegación" class="md:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors active:scale-95">
-                        <i id="mobileMenuIcon" class="fa-solid fa-bars text-lg"></i>
+            <div class="header-inner">
+                <div class="header-left">
+                    <button onclick="toggleMobileMenu()" aria-label="Abrir menú de navegación" class="mobile-menu-btn">
+                        <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
                     </button>
-
-                    <button onclick="navigateTo('inicio')" class="flex items-center gap-3 text-left focus:outline-none">
-                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-slate-100 shadow-sm flex items-center justify-center p-1">
-                            <svg viewBox="0 0 120 100" class="w-full h-full">
+                    <button onclick="navigateTo('inicio')" class="logo-btn">
+                        <div class="logo-box">
+                            <svg viewBox="0 0 120 100">
                                 <path d="M 28 28 A 42 42 0 0 1 92 28 L 84 32 A 34 34 0 0 0 36 32 Z" fill="#eab308"/>
                                 <path d="M 28 72 A 42 42 0 0 0 92 72 L 84 68 A 34 34 0 0 1 36 68 Z" fill="#ca8a04"/>
                                 <path d="M 46 54 Q 48 68 64 68 Q 78 68 82 54 L 70 54 Q 67 60 61 60 Q 54 60 53 50 Z" fill="#eab308"/>
@@ -74,93 +1738,88 @@
                             </svg>
                         </div>
                         <div>
-                            <span class="text-lg sm:text-2xl font-extrabold tracking-tight text-sgtBlue block leading-none">SERGETRAN</span>
+                            <span class="logo-text">SERGETRAN</span>
                         </div>
                     </button>
                 </div>
 
-                <!-- Centro (Modo Escritorio): Páginas Inicio, Catálogo y Contáctanos -->
-                <nav class="hidden md:flex items-center gap-2 bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/70">
-                    <button onclick="navigateTo('inicio')" data-nav="inicio" class="nav-link px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-sgtBlue text-white shadow-xs">
+                <nav class="desktop-nav">
+                    <button onclick="navigateTo('inicio')" data-nav="inicio" class="nav-link active">
                         <i class="fa-solid fa-house"></i> Inicio
                     </button>
-                    <button onclick="navigateTo('catalogo')" data-nav="catalogo" class="nav-link px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900">
+                    <button onclick="navigateTo('catalogo')" data-nav="catalogo" class="nav-link">
                         <i class="fa-solid fa-boxes-stacked"></i> Catálogo
                     </button>
-                    <button onclick="navigateTo('contactanos')" data-nav="contactanos" class="nav-link px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900">
+                    <button onclick="navigateTo('contactanos')" data-nav="contactanos" class="nav-link">
                         <i class="fa-solid fa-map-location-dot"></i> Contáctanos
                     </button>
                 </nav>
 
-                <!-- Acciones Derecha: Carrito -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Botón del Carrito (muestra cantidad de productos distintos en la lista) -->
-                    <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2.5 bg-sgtBlue hover:bg-sgtDarkBlue text-white px-3.5 sm:px-4 py-2.5 rounded-xl font-semibold shadow-md shadow-sgtBlue/20 transition-all active:scale-95">
-                        <i class="fa-solid fa-cart-shopping text-lg"></i>
-                        <span class="hidden sm:inline">Carrito</span>
-                        <span id="cartBadgeCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold bg-sgtGold text-slate-950 rounded-full shadow-sm">0</span>
+                <div class="header-right">
+                    <button onclick="toggleCartDrawer(true)" class="cart-btn">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-btn-label">Carrito</span>
+                        <span id="cartBadgeCount" class="cart-badge">0</span>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Menú Desplegable Móvil -->
-        <div id="mobileMenuDrawer" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1.5 shadow-lg">
-            <button onclick="navigateTo('inicio'); toggleMobileMenu(false);" data-nav-mobile="inicio" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-bold flex items-center gap-3 bg-sgtBlue text-white">
-                <i class="fa-solid fa-house w-5 text-center"></i> Inicio
+        <div id="mobileMenuDrawer" class="mobile-menu-drawer hidden">
+            <button onclick="navigateTo('inicio'); toggleMobileMenu(false);" data-nav-mobile="inicio" class="mobile-nav-link active">
+                <i class="fa-solid fa-house"></i> Inicio
             </button>
-            <button onclick="navigateTo('catalogo'); toggleMobileMenu(false);" data-nav-mobile="catalogo" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-bold flex items-center gap-3 text-slate-700 hover:bg-slate-100">
-                <i class="fa-solid fa-boxes-stacked w-5 text-center"></i> Catálogo de Productos
+            <button onclick="navigateTo('catalogo'); toggleMobileMenu(false);" data-nav-mobile="catalogo" class="mobile-nav-link">
+                <i class="fa-solid fa-boxes-stacked"></i> Catálogo de Productos
             </button>
-            <button onclick="navigateTo('contactanos'); toggleMobileMenu(false);" data-nav-mobile="contactanos" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-bold flex items-center gap-3 text-slate-700 hover:bg-slate-100">
-                <i class="fa-solid fa-map-location-dot w-5 text-center"></i> Contáctanos y Ubicación
+            <button onclick="navigateTo('contactanos'); toggleMobileMenu(false);" data-nav-mobile="contactanos" class="mobile-nav-link">
+                <i class="fa-solid fa-map-location-dot"></i> Contáctanos y Ubicación
             </button>
         </div>
     </header>
 
     <!-- ===================================================================== -->
-    <!-- PÁGINA 1: INICIO (Breve con ofertas e instrucciones de SERGETRAN)      -->
+    <!-- PÁGINA 1: INICIO -->
     <!-- ===================================================================== -->
     <div id="page-inicio" class="page-view flex-grow flex flex-col">
-        <section class="bg-gradient-to-br from-sgtDarkBlue via-sgtBlue to-blue-800 text-white py-12 sm:py-16 relative overflow-hidden">
-            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#eab308_1px,transparent_1px)] [background-size:20px_20px]"></div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
-                <div class="max-w-2xl text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-sgtGold text-xs font-bold uppercase tracking-wider mb-4">
+        <section class="hero-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 hero-inner">
+                <div class="hero-content">
+                    <div class="hero-badge">
                         <i class="fa-solid fa-shield-halved"></i> Distribuidora Oficial en La Habana
                     </div>
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                    <h1 class="hero-title">
                         Bienvenido a SERGETRAN
                     </h1>
-                    <p class="text-blue-100 text-sm sm:text-base leading-relaxed mb-7">
+                    <p class="hero-text">
                         Suministro especializado de lubricantes automotrices, fluidos de transmisión, grasas industriales, filtros originales y baterías con garantía. Atención directa para clientes minoristas y compras al por mayor.
                     </p>
-                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 text-sm">
-                        <button onclick="navigateTo('catalogo')" class="bg-sgtGold hover:bg-yellow-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center gap-2.5 active:scale-95">
+                    <div class="hero-actions">
+                        <button onclick="navigateTo('catalogo')" class="btn-gold">
                             <i class="fa-solid fa-boxes-stacked"></i> Explorar Catálogo
                         </button>
-                        <button onclick="navigateTo('contactanos')" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold px-6 py-3.5 rounded-xl transition-all flex items-center gap-2.5 active:scale-95">
-                            <i class="fa-solid fa-location-dot text-sgtGold"></i> Cómo Llegar
+                        <button onclick="navigateTo('contactanos')" class="btn-glass">
+                            <i class="fa-solid fa-location-dot" style="color: var(--sgt-gold);"></i> Cómo Llegar
                         </button>
                     </div>
                 </div>
 
-                <!-- Tarjeta de Ofertas Mayoristas -->
-                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 w-full max-w-md shadow-xl">
-                    <h3 class="text-sgtGold font-extrabold text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
+                <div class="offers-card">
+                    <h3 class="offers-title">
                         <i class="fa-solid fa-tags"></i> Ofertas Mayoristas Vigentes
                     </h3>
-                    <ul class="space-y-3 text-xs sm:text-sm text-blue-50">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 text-base"></i>
+                    <ul class="offers-list">
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
                             <span><strong>15% de descuento</strong> al adquirir desde 50 litros o 50 unidades en productos participantes.</span>
                         </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 text-base"></i>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
                             <span><strong>20% de descuento</strong> al adquirir desde 60 litros o 60 unidades.</span>
                         </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 text-base"></i>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
                             <span><strong>Hasta 5% de descuento</strong> en Filtro HC46 llevando más de 10 productos (mín. 8 USD).</span>
                         </li>
                     </ul>
@@ -168,40 +1827,39 @@
             </div>
         </section>
 
-        <!-- Instrucciones rápidas de compra -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold uppercase tracking-wider text-sgtBlue bg-blue-50 px-3 py-1 rounded-full">Guía Rápida</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">¿Cómo realizar tu pedido?</h2>
+            <div class="section-header">
+                <span class="section-tag">Guía Rápida</span>
+                <h2 class="section-title">¿Cómo realizar tu pedido?</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
-                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-sgtBlue flex items-center justify-center text-xl mb-4">
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon blue">
                         <i class="fa-solid fa-magnifying-glass-plus"></i>
                     </div>
-                    <h3 class="text-base font-extrabold text-slate-900 mb-2">1. Selecciona tus productos</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <h3>1. Selecciona tus productos</h3>
+                    <p>
                         Ingresa al catálogo, consulta la ficha detallada de cada artículo y agrégalo a tu lista ajustando las cantidades con los controles <strong>- / +</strong>.
                     </p>
                 </div>
 
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4">
+                <div class="step-card">
+                    <div class="step-icon amber">
                         <i class="fa-solid fa-percent"></i>
                     </div>
-                    <h3 class="text-base font-extrabold text-slate-900 mb-2">2. Descuentos automáticos</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <h3>2. Descuentos automáticos</h3>
+                    <p>
                         El sistema calcula automáticamente los descuentos por volumen (50L/60L o 50/60 unidades) y separa los totales en USD y CUP.
                     </p>
                 </div>
 
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                <div class="step-card">
+                    <div class="step-icon green">
                         <i class="fa-brands fa-whatsapp"></i>
                     </div>
-                    <h3 class="text-base font-extrabold text-slate-900 mb-2">3. Confirma por WhatsApp</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <h3>3. Confirma por WhatsApp</h3>
+                    <p>
                         Abre tu carrito en la esquina superior derecha y pulsa <strong>Comprar</strong> para enviar tu orden directa al <strong>+53 55838064</strong> y recoger en Marianao.
                     </p>
                 </div>
@@ -210,214 +1868,195 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PÁGINA 2: CATÁLOGO DE PRODUCTOS + VISTA DETALLADA DE PRODUCTO         -->
+    <!-- PÁGINA 2: CATÁLOGO DE PRODUCTOS + VISTA DETALLADA -->
     <!-- ===================================================================== -->
     <div id="page-catalogo" class="page-view hidden flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
-        
-        <!-- Vista de Lista General del Catálogo -->
+
         <div id="catalogListView">
-            <div class="mb-6">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Catálogo de Productos</h1>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">Pulsa sobre cualquier producto para ver su ficha técnica completa y ofertas mayoristas.</p>
+            <div class="catalog-header mb-6">
+                <h1>Catálogo de Productos</h1>
+                <p>Pulsa sobre cualquier producto para ver su ficha técnica completa y ofertas mayoristas.</p>
             </div>
 
-            <!-- Barra de Filtros y Buscador -->
-            <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 mb-8">
-                <div class="flex overflow-x-auto pb-2 lg:pb-0 gap-2 no-scrollbar" id="categoryFilters">
-                    <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-sgtBlue text-white shadow-sm flex items-center gap-2">
+            <div class="filter-bar">
+                <div class="category-filters" id="categoryFilters">
+                    <button onclick="setCategory('all')" data-cat="all" class="cat-btn active">
                         <i class="fa-solid fa-border-all"></i> Todos
                     </button>
-                    <button onclick="setCategory('aceites')" data-cat="aceites" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2">
+                    <button onclick="setCategory('aceites')" data-cat="aceites" class="cat-btn">
                         <i class="fa-solid fa-oil-can"></i> Aceites y Lubricantes
                     </button>
-                    <button onclick="setCategory('fluidos')" data-cat="fluidos" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2">
+                    <button onclick="setCategory('fluidos')" data-cat="fluidos" class="cat-btn">
                         <i class="fa-solid fa-droplet"></i> Fluidos y Grasas
                     </button>
-                    <button onclick="setCategory('baterias')" data-cat="baterias" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2">
+                    <button onclick="setCategory('baterias')" data-cat="baterias" class="cat-btn">
                         <i class="fa-solid fa-car-battery"></i> Baterías
                     </button>
-                    <button onclick="setCategory('filtros')" data-cat="filtros" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2">
+                    <button onclick="setCategory('filtros')" data-cat="filtros" class="cat-btn">
                         <i class="fa-solid fa-filter"></i> Filtros
                     </button>
                 </div>
 
-                <!-- Buscador -->
-                <div class="relative w-full lg:w-80">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                    <input type="text" id="searchInput" oninput="renderProducts()" placeholder="Buscar aceite, filtro, DOT-3, batería..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sgtBlue/30 focus:border-sgtBlue transition-all">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" oninput="renderProducts()" placeholder="Buscar aceite, filtro, DOT-3, batería...">
                 </div>
             </div>
 
-            <!-- Grid de Productos -->
-            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div id="productsGrid" class="products-grid">
                 <!-- Renderizado dinámico -->
             </div>
 
-            <!-- Estado vacío -->
-            <div id="emptySearchState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
-                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+            <div id="emptySearchState" class="empty-state hidden">
+                <div class="empty-state-icon">
                     <i class="fa-solid fa-box-open"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800">No se encontraron productos</h3>
-                <p class="text-slate-500 text-sm mt-1">Intenta con otro término o selecciona otra categoría.</p>
+                <h3>No se encontraron productos</h3>
+                <p>Intenta con otro término o selecciona otra categoría.</p>
             </div>
         </div>
 
-        <!-- Página de Vista Previa Detallada de Producto Individual -->
         <div id="productDetailView" class="hidden">
-            <button onclick="closeProductDetail()" class="mb-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm shadow-2xs transition-all">
+            <button onclick="closeProductDetail()" class="back-btn">
                 <i class="fa-solid fa-arrow-left"></i> Volver al Catálogo
             </button>
-            <div id="productDetailContent" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-                <!-- Se llena dinámicamente al seleccionar un producto -->
+            <div id="productDetailContent" class="detail-card">
+                <!-- Se llena dinámicamente -->
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PÁGINA 3: CONTÁCTANOS (Con Mapa Leaflet y datos de contacto)          -->
+    <!-- PÁGINA 3: CONTÁCTANOS -->
     <!-- ===================================================================== -->
-    <div id="page-contactanos" class="page-view hidden flex-grow bg-white py-10 sm:py-14">
+    <div id="page-contactanos" class="page-view hidden flex-grow contact-page">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Info de Contacto -->
-                <div class="lg:col-span-5 space-y-6">
+            <div class="contact-grid">
+                <div class="contact-info space-y-6">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-sgtBlue bg-blue-50 px-3 py-1 rounded-full">Atención Directa</span>
-                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Contáctanos y Visítanos</h1>
-                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                        <span class="section-tag">Atención Directa</span>
+                        <h1>Contáctanos y Visítanos</h1>
+                        <p>
                             Estamos ubicados en Marianao, La Habana. Comunícate con nuestro equipo comercial para confirmar compatibilidad de filtros, disponibilidad mayorista o coordinar tu recogida.
                         </p>
                     </div>
 
-                    <div class="space-y-4 bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200/80">
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-sgtBlue/10 text-sgtBlue flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-solid fa-location-dot text-lg"></i>
+                    <div class="contact-box">
+                        <div class="contact-item">
+                            <div class="contact-icon blue">
+                                <i class="fa-solid fa-location-dot"></i>
                             </div>
                             <div>
-                                <h4 class="text-xs font-bold uppercase text-slate-400 tracking-wider">Sede Principal</h4>
-                                <p class="text-sm font-semibold text-slate-800 mt-0.5">Calle 96 No. 6702 entre 67 y 69, Marianao, La Habana</p>
+                                <h4>Sede Principal</h4>
+                                <p>Calle 96 No. 6702 entre 67 y 69, Marianao, La Habana</p>
                             </div>
                         </div>
 
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <div class="contact-item">
+                            <div class="contact-icon green">
+                                <i class="fa-brands fa-whatsapp"></i>
                             </div>
                             <div>
-                                <h4 class="text-xs font-bold uppercase text-slate-400 tracking-wider">WhatsApp Ventas y Pedidos</h4>
-                                <a href="https://wa.me/5355838064" target="_blank" class="text-sm font-extrabold text-emerald-700 hover:underline mt-0.5 inline-block">
-                                    +53 55838064
-                                </a>
+                                <h4>WhatsApp Ventas y Pedidos</h4>
+                                <a href="https://wa.me/5355838064" target="_blank">+53 55838064</a>
                             </div>
                         </div>
 
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-solid fa-clock text-lg"></i>
+                        <div class="contact-item">
+                            <div class="contact-icon amber">
+                                <i class="fa-solid fa-clock"></i>
                             </div>
                             <div>
-                                <h4 class="text-xs font-bold uppercase text-slate-400 tracking-wider">Horario de Atención</h4>
-                                <p class="text-sm font-medium text-slate-700 mt-0.5">Lunes a Sábado: 8:30 AM - 5:00 PM</p>
+                                <h4>Horario de Atención</h4>
+                                <p>Lunes a Sábado: 8:30 AM - 5:00 PM</p>
                             </div>
                         </div>
                     </div>
 
-                    <a href="https://wa.me/5355838064?text=Hola%20SERGETRAN,%20quisiera%20hacer%20una%20consulta." target="_blank" class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2.5 transition-all">
-                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <a href="https://wa.me/5355838064?text=Hola%20SERGETRAN,%20quisiera%20hacer%20una%20consulta." target="_blank" class="wa-cta-btn">
+                        <i class="fa-brands fa-whatsapp"></i>
                         <span>Escribir por WhatsApp ahora</span>
                     </a>
                 </div>
 
-                <!-- Contenedor del Mapa Leaflet -->
-                <div class="lg:col-span-7">
-                    <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-slate-100 relative">
-                        <div id="leafletMap" class="w-full h-[360px] sm:h-[440px]"></div>
-                    </div>
+                <div class="map-wrapper">
+                    <div id="leafletMap"></div>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm">
-            <div class="flex items-center gap-2">
-                <span class="font-extrabold text-white tracking-wide">SERGETRAN</span>
+    <footer class="site-footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 footer-inner">
+            <div class="footer-brand">
+                <strong>SERGETRAN</strong>
                 <span>&copy; 2026 Todos los derechos reservados.</span>
             </div>
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-location-dot text-sgtGold"></i>
+            <div class="footer-location">
+                <i class="fa-solid fa-location-dot"></i>
                 <span>Calle 96 No. 6702 e/ 67 y 69, Marianao &bull; Tel: +53 55838064</span>
             </div>
         </div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- PANEL LATERAL DEL CARRITO DE COMPRAS (DRAWER)                         -->
+    <!-- PANEL LATERAL DEL CARRITO (DRAWER) -->
     <!-- ===================================================================== -->
-    <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden transition-opacity opacity-0"></div>
-    
-    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
-        <div class="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-sgtBlue text-white flex items-center justify-center">
+    <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="cart-overlay hidden"></div>
+
+    <aside id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <div class="cart-header-left">
+                <div class="cart-icon-box">
                     <i class="fa-solid fa-cart-shopping"></i>
                 </div>
                 <div>
-                    <h2 class="text-lg font-extrabold text-slate-900">Tu Carrito</h2>
-                    <p class="text-xs text-slate-500">Lista de productos seleccionados</p>
+                    <h2>Tu Carrito</h2>
+                    <p>Lista de productos seleccionados</p>
                 </div>
             </div>
-            <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark text-lg"></i>
+            <button onclick="toggleCartDrawer(false)" class="cart-close-btn">
+                <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
-        <!-- Lista de Productos en el Carrito -->
-        <div id="cartItemsContainer" class="flex-grow overflow-y-auto p-6 space-y-4">
+        <div id="cartItemsContainer" class="cart-items">
             <!-- Se llena dinámicamente -->
         </div>
 
-        <!-- Pie del Carrito: Línea divisora, Total y Botón Verde de Comprar por WhatsApp -->
-        <div class="p-6 bg-slate-50 border-t border-slate-200">
-            <div id="wholesaleSavingsBanner" class="hidden mb-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center gap-2">
-                <i class="fa-solid fa-piggy-bank text-emerald-600 text-sm"></i>
+        <div class="cart-footer">
+            <div id="wholesaleSavingsBanner" class="savings-banner hidden">
+                <i class="fa-solid fa-piggy-bank"></i>
                 <span id="wholesaleSavingsText">Descuento mayorista aplicado</span>
             </div>
 
-            <!-- Línea divisora -->
-            <hr class="border-t-2 border-slate-200 mb-4">
+            <hr class="cart-divider">
 
-            <!-- Total de Precio (soporta USD y CUP) -->
-            <div class="space-y-1.5 mb-5">
-                <div class="flex justify-between items-baseline">
-                    <span class="text-base font-bold text-slate-600">Total a pagar:</span>
-                    <div class="text-right" id="cartTotalContainer">
-                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900">$0.00</span>
-                        <span class="text-xs font-bold text-slate-500 ml-1">USD</span>
-                    </div>
+            <div class="cart-total-row">
+                <span class="cart-total-label">Total a pagar:</span>
+                <div class="cart-total-container" id="cartTotalContainer">
+                    <span class="cart-total-amount">$0.00</span>
+                    <span class="cart-total-currency">USD</span>
                 </div>
             </div>
 
-            <!-- Botón de Comprar de color verde y el icono de WhatsApp -->
-            <button id="checkoutWhatsappBtn" onclick="checkoutViaWhatsApp()" disabled class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-base shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-3 transition-all active:scale-[0.98]">
-                <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <button id="checkoutWhatsappBtn" onclick="checkoutViaWhatsApp()" disabled class="checkout-btn">
+                <i class="fa-brands fa-whatsapp"></i>
                 <span>Comprar</span>
             </button>
         </div>
     </aside>
 
     <!-- Notificación Toast Flotante -->
-    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 opacity-0 pointer-events-none transition-opacity duration-300">
-        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <div id="toastNotification" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
         <span id="toastMessage">Producto agregado</span>
     </div>
 
     <script>
         // =========================================================================
-        // 1. BASE DE DATOS COMPLETA DE PRODUCTOS SERGETRAN (+$3 USD SOBRE PRECIO BASE)
+        // 1. BASE DE DATOS COMPLETA DE PRODUCTOS SERGETRAN
         // =========================================================================
         const PRODUCTS = [
             {
@@ -732,7 +2371,7 @@
         ];
 
         // =========================================================================
-        // 2. ESTADO DE LA APLICACIÓN Y NAVEGACIÓN ENTRE PÁGINAS
+        // 2. ESTADO DE LA APLICACIÓN Y NAVEGACIÓN
         // =========================================================================
         let cart = JSON.parse(localStorage.getItem('sergetran_cart')) || {};
         let currentCategory = 'all';
@@ -745,36 +2384,24 @@
         function navigateTo(page) {
             currentPage = page;
 
-            // Ocultar todas las páginas y mostrar la seleccionada
             document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
             const targetPage = document.getElementById(`page-${page}`);
             if (targetPage) targetPage.classList.remove('hidden');
 
-            // Si volvemos al catálogo, asegurar que se muestre la lista general
             if (page === 'catalogo') {
                 closeProductDetail();
             }
 
-            // Actualizar estado visual de los botones de navegación en escritorio
             document.querySelectorAll('.nav-link').forEach(btn => {
                 const isActive = btn.dataset.nav === page;
-                btn.classList.toggle('bg-sgtBlue', isActive);
-                btn.classList.toggle('text-white', isActive);
-                btn.classList.toggle('shadow-xs', isActive);
-                btn.classList.toggle('text-slate-600', !isActive);
-                btn.classList.toggle('hover:text-slate-900', !isActive);
+                btn.classList.toggle('active', isActive);
             });
 
-            // Actualizar estado visual en menú móvil
             document.querySelectorAll('.mobile-nav-link').forEach(btn => {
                 const isActive = btn.dataset.navMobile === page;
-                btn.classList.toggle('bg-sgtBlue', isActive);
-                btn.classList.toggle('text-white', isActive);
-                btn.classList.toggle('text-slate-700', !isActive);
-                btn.classList.toggle('hover:bg-slate-100', !isActive);
+                btn.classList.toggle('active', isActive);
             });
 
-            // Inicializar o redimensionar el mapa Leaflet al entrar a Contáctanos
             if (page === 'contactanos') {
                 setTimeout(() => {
                     if (!mapInitialized) {
@@ -807,9 +2434,9 @@
         }
 
         // =========================================================================
-        // 3. ILUSTRACIONES SVG DE ALTA CALIDAD POR PRODUCTO
+        // 3. ILUSTRACIONES SVG DE ALTA CALIDAD
         // =========================================================================
-        function getProductIllustration(type, heightClass = 'h-44') {
+        function getProductIllustration(type, heightClass = '') {
             switch (type) {
                 case 'oil-5l-5w30':
                 case 'oil-5l-0w20':
@@ -916,11 +2543,8 @@
                                 <stop offset="100%" stop-color="#64748b"/>
                             </linearGradient>
                         </defs>
-                        <!-- Tapa negra -->
                         <rect x="86" y="22" width="24" height="14" rx="3" fill="#18181b"/>
-                        <!-- Botella gris plateada 1L Dimabike -->
                         <path d="M84 36 L138 36 C152 36 160 44 160 58 L160 158 C160 165 155 169 148 169 L84 169 C77 169 72 165 72 158 L72 54 C72 43 77 36 84 36 Z" fill="url(#silverBottle_${type})"/>
-                        <!-- Etiqueta -->
                         <rect x="80" y="60" width="72" height="96" rx="5" fill="#1e293b"/>
                         <rect x="80" y="76" width="72" height="16" fill="#f97316"/>
                         <text x="116" y="87" font-family="Inter, sans-serif" font-weight="900" font-size="9.5" text-anchor="middle" fill="#0f172a">DIMASOIL</text>
@@ -932,11 +2556,8 @@
                 case 'grease-1kg':
                     return `
                     <svg viewBox="0 0 240 190" class="w-full ${heightClass} drop-shadow-md">
-                        <!-- Tapa roja estriada -->
                         <rect x="68" y="30" width="104" height="18" rx="5" fill="#be123c"/>
-                        <!-- Pote blanco 1kg -->
                         <rect x="72" y="48" width="96" height="118" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                        <!-- Etiqueta -->
                         <rect x="80" y="62" width="80" height="26" rx="3" fill="#be123c"/>
                         <text x="120" y="73" font-family="Inter, sans-serif" font-weight="900" font-size="7.5" text-anchor="middle" fill="#ffffff">MULTI PURPOSE</text>
                         <text x="120" y="83" font-family="Inter, sans-serif" font-weight="900" font-size="8.5" text-anchor="middle" fill="#ffffff">GREASE MP3</text>
@@ -1019,7 +2640,7 @@
         }
 
         // =========================================================================
-        // 4. FORMATEO DE PRECIOS (USD Y CUP) Y CÁLCULO DE DESCUENTOS
+        // 4. FORMATEO DE PRECIOS Y DESCUENTOS
         // =========================================================================
         function formatPrice(amount, currency) {
             if (currency === 'CUP') {
@@ -1083,19 +2704,13 @@
         }
 
         // =========================================================================
-        // 5. RENDERIZADO DEL CATÁLOGO Y PÁGINA DE VISTA PREVIA DETALLADA
+        // 5. RENDERIZADO DEL CATÁLOGO Y VISTA DETALLADA
         // =========================================================================
         function setCategory(cat) {
             currentCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 const isActive = btn.dataset.cat === cat;
-                btn.classList.toggle('bg-sgtBlue', isActive);
-                btn.classList.toggle('text-white', isActive);
-                btn.classList.toggle('shadow-sm', isActive);
-                btn.classList.toggle('bg-white', !isActive);
-                btn.classList.toggle('text-slate-600', !isActive);
-                btn.classList.toggle('border', !isActive);
-                btn.classList.toggle('border-slate-200', !isActive);
+                btn.classList.toggle('active', isActive);
             });
             renderProducts();
         }
@@ -1103,20 +2718,20 @@
         function getActionControlsHTML(productId, large = false) {
             const qty = cart[productId] || 0;
             if (qty === 0) {
-                return `<button onclick="updateQuantity('${productId}', 1)" class="w-full ${large ? 'py-3.5 text-base' : 'py-3 text-sm'} px-4 rounded-xl bg-sgtBlue hover:bg-sgtDarkBlue text-white font-bold shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
+                return `<button onclick="updateQuantity('${productId}', 1)" class="add-btn ${large ? 'large' : ''}">
                             <i class="fa-solid fa-cart-plus"></i>
                             <span>Agregar al carrito</span>
                         </button>`;
             }
-            return `<div class="flex items-center justify-between w-full bg-slate-100 border-2 border-sgtBlue rounded-xl p-1">
-                        <button onclick="updateQuantity('${productId}', -1)" aria-label="Disminuir cantidad" class="${large ? 'w-12 h-11' : 'w-11 h-10'} rounded-lg bg-white hover:bg-red-50 text-slate-800 hover:text-red-600 font-extrabold text-lg shadow-xs flex items-center justify-center transition-colors active:scale-95">
+            return `<div class="qty-control ${large ? 'large' : ''}">
+                        <button onclick="updateQuantity('${productId}', -1)" aria-label="Disminuir cantidad" class="qty-btn minus">
                             -
                         </button>
-                        <div class="flex flex-col items-center">
-                            <span class="text-base font-extrabold text-sgtBlue leading-none">${qty}</span>
-                            <span class="text-[10px] font-semibold text-slate-500 uppercase mt-0.5">unidades</span>
+                        <div class="qty-display">
+                            <span class="qty-number">${qty}</span>
+                            <span class="qty-label">unidades</span>
                         </div>
-                        <button onclick="updateQuantity('${productId}', 1)" aria-label="Aumentar cantidad" class="${large ? 'w-12 h-11' : 'w-11 h-10'} rounded-lg bg-sgtBlue hover:bg-sgtDarkBlue text-white font-extrabold text-lg shadow-xs flex items-center justify-center transition-colors active:scale-95">
+                        <button onclick="updateQuantity('${productId}', 1)" aria-label="Aumentar cantidad" class="qty-btn plus">
                             +
                         </button>
                     </div>`;
@@ -1144,51 +2759,44 @@
                 const unitPrice = getSellingUnitPrice(product);
 
                 return `
-                <article class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden group">
-                    <!-- Vista Previa Visual (Click abre vista detallada) -->
-                    <div onclick="openProductDetail('${product.id}')" class="cursor-pointer relative bg-gradient-to-b from-slate-100 to-slate-50 pt-5 pb-3 px-4 flex items-center justify-center border-b border-slate-100">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs border border-slate-200 text-[11px] font-bold text-slate-700 shadow-2xs">
-                            ${product.badge}
-                        </span>
-                        <span class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-white/90 border border-slate-200 text-slate-500 group-hover:text-sgtBlue flex items-center justify-center text-xs shadow-2xs" title="Ver detalles">
+                <article class="product-card">
+                    <div onclick="openProductDetail('${product.id}')" class="product-visual">
+                        <span class="product-badge">${product.badge}</span>
+                        <span class="product-eye" title="Ver detalles">
                             <i class="fa-solid fa-eye"></i>
                         </span>
-                        <div class="transform group-hover:scale-105 transition-transform duration-300 w-full">
+                        <div class="product-illustration-wrap">
                             ${getProductIllustration(product.visualType)}
                         </div>
                     </div>
 
-                    <!-- Información del Producto -->
-                    <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div class="product-info">
                         <div>
-                            <h3 onclick="openProductDetail('${product.id}')" class="cursor-pointer hover:text-sgtBlue text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-1.5 transition-colors">
+                            <h3 onclick="openProductDetail('${product.id}')" class="product-title">
                                 ${product.name}
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-3">
+                            <p class="product-desc">
                                 ${product.shortDesc}
                             </p>
 
-                            <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-2.5 mb-4 flex items-start gap-2">
-                                <i class="fa-solid fa-box-open text-sgtBlue text-xs mt-0.5"></i>
-                                <span class="text-[11px] sm:text-xs font-medium text-slate-700 leading-tight">
-                                    ${product.wholesaleText}
-                                </span>
+                            <div class="product-wholesale">
+                                <i class="fa-solid fa-box-open"></i>
+                                <span>${product.wholesaleText}</span>
                             </div>
                         </div>
 
-                        <!-- Precio y Botón de Acción -->
-                        <div class="pt-3 border-t border-slate-100">
-                            <div class="flex items-baseline justify-between mb-3">
+                        <div class="product-footer">
+                            <div class="product-price-row">
                                 <div>
-                                    <span class="text-[11px] font-bold uppercase text-slate-400 block">Precio minorista</span>
-                                    <div class="flex items-baseline gap-1.5">
-                                        <span class="text-2xl font-extrabold text-slate-900">${formatPrice(unitPrice, product.currency)}</span>
-                                        <span class="text-xs font-bold text-slate-500">${product.currency}</span>
+                                    <span class="price-label">Precio minorista</span>
+                                    <div class="price-value-row">
+                                        <span class="price-value">${formatPrice(unitPrice, product.currency)}</span>
+                                        <span class="price-currency">${product.currency}</span>
                                     </div>
                                 </div>
-                                <button onclick="openProductDetail('${product.id}')" class="text-xs font-bold text-sgtBlue hover:underline flex items-center gap-1">
+                                <button onclick="openProductDetail('${product.id}')" class="ficha-link">
                                     <span>Ficha técnica</span>
-                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                    <i class="fa-solid fa-chevron-right"></i>
                                 </button>
                             </div>
 
@@ -1201,7 +2809,6 @@
             }).join('');
         }
 
-        // Vista detallada de un producto específico
         let activeDetailProductId = null;
 
         function openProductDetail(productId) {
@@ -1221,69 +2828,62 @@
             const detailContainer = document.getElementById('productDetailContent');
 
             detailContainer.innerHTML = `
-                <div class="grid grid-cols-1 lg:grid-cols-12">
-                    <!-- Columna Imagen / Ilustración -->
-                    <div class="lg:col-span-5 bg-gradient-to-b from-slate-100 to-slate-50 p-8 sm:p-12 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200 relative">
-                        <span class="self-start px-3 py-1 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-sgtBlue shadow-2xs mb-4">
-                            ${product.badge}
-                        </span>
-                        <div class="w-full max-w-xs my-auto">
+                <div class="detail-grid">
+                    <div class="detail-image-col">
+                        <span class="detail-badge">${product.badge}</span>
+                        <div class="detail-illustration-wrap">
                             ${getProductIllustration(product.visualType, 'h-64')}
                         </div>
                     </div>
 
-                    <!-- Columna Detalles Técnicos y Compra -->
-                    <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+                    <div class="detail-info-col">
                         <div>
-                            <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                            <div class="detail-meta">
                                 <span>SERGETRAN</span>
                                 <span>&bull;</span>
                                 <span>Código: ${product.id.toUpperCase()}</span>
                             </div>
-                            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-4">
+                            <h1 class="detail-title">
                                 ${product.name}
                             </h1>
-                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                            <p class="detail-desc">
                                 ${product.fullDescription}
                             </p>
 
-                            <!-- Especificaciones y Reglas Mayoristas -->
-                            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-3 mb-6">
-                                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                                    <i class="fa-solid fa-clipboard-list text-sgtBlue"></i> Especificaciones y Condiciones
+                            <div class="detail-specs-box">
+                                <h3 class="detail-specs-title">
+                                    <i class="fa-solid fa-clipboard-list"></i> Especificaciones y Condiciones
                                 </h3>
-                                <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                                <ul class="detail-specs-list">
                                     ${product.specs.map(spec => `
-                                        <li class="flex items-start gap-2.5">
-                                            <i class="fa-solid fa-check text-sgtBlue mt-1 text-xs"></i>
+                                        <li>
+                                            <i class="fa-solid fa-check"></i>
                                             <span>${spec}</span>
                                         </li>
                                     `).join('')}
                                 </ul>
                             </div>
 
-                            <!-- Sede y contacto rápido -->
-                            <div class="flex flex-wrap gap-4 text-xs text-slate-500">
-                                <span class="flex items-center gap-1.5">
-                                    <i class="fa-solid fa-location-dot text-sgtBlue"></i> Calle 96 No. 6702 e/ 67 y 69, Marianao
+                            <div class="detail-contact-row">
+                                <span>
+                                    <i class="fa-solid fa-location-dot"></i> Calle 96 No. 6702 e/ 67 y 69, Marianao
                                 </span>
-                                <span class="flex items-center gap-1.5">
-                                    <i class="fa-brands fa-whatsapp text-emerald-600"></i> +53 55838064
+                                <span>
+                                    <i class="fa-brands fa-whatsapp"></i> +53 55838064
                                 </span>
                             </div>
                         </div>
 
-                        <!-- Caja de Precio y Controles -->
-                        <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="detail-buy-row">
                             <div>
-                                <span class="text-xs font-bold uppercase text-slate-400 block">Precio Unitario Minorista</span>
-                                <div class="flex items-baseline gap-2">
-                                    <span class="text-3xl sm:text-4xl font-extrabold text-slate-900">${formatPrice(unitPrice, product.currency)}</span>
-                                    <span class="text-sm font-bold text-slate-500">${product.currency}</span>
+                                <span class="detail-price-label">Precio Unitario Minorista</span>
+                                <div class="detail-price-row">
+                                    <span class="detail-price">${formatPrice(unitPrice, product.currency)}</span>
+                                    <span class="detail-currency">${product.currency}</span>
                                 </div>
                             </div>
 
-                            <div class="w-full sm:w-64">
+                            <div class="detail-qty-wrap">
                                 ${getActionControlsHTML(product.id, true)}
                             </div>
                         </div>
@@ -1299,7 +2899,7 @@
         }
 
         // =========================================================================
-        // 6. GESTIÓN DEL CARRITO (EL CONTADOR INDICA TIPOS DE PRODUCTOS EN LISTA)
+        // 6. GESTIÓN DEL CARRITO
         // =========================================================================
         function updateQuantity(productId, delta) {
             const currentQty = cart[productId] || 0;
@@ -1334,23 +2934,22 @@
             const savingsText = document.getElementById('wholesaleSavingsText');
 
             const entries = Object.entries(cart).filter(([_, qty]) => qty > 0);
-            
-            // El número del carrito indica la cantidad de productos distintos en la lista
+
             badgeCount.textContent = entries.length;
 
             if (entries.length === 0) {
                 container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-                        <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-4">
+                    <div class="cart-empty">
+                        <div class="cart-empty-icon">
                             <i class="fa-solid fa-basket-shopping"></i>
                         </div>
-                        <h3 class="text-base font-bold text-slate-800">Tu carrito está vacío</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xs">
+                        <h3>Tu carrito está vacío</h3>
+                        <p>
                             Selecciona los lubricantes, baterías, fluidos o filtros del catálogo para armar tu pedido.
                         </p>
                     </div>
                 `;
-                totalContainer.innerHTML = `<span class="text-2xl sm:text-3xl font-extrabold text-slate-900">$0.00</span><span class="text-xs font-bold text-slate-500 ml-1">USD</span>`;
+                totalContainer.innerHTML = `<span class="cart-total-amount">$0.00</span><span class="cart-total-currency">USD</span>`;
                 checkoutBtn.disabled = true;
                 savingsBanner.classList.add('hidden');
                 return;
@@ -1375,52 +2974,51 @@
                 }
 
                 return `
-                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-2xs flex flex-col gap-3">
-                    <div class="flex justify-between items-start gap-3">
-                        <div class="flex-grow">
-                            <h4 class="text-sm font-bold text-slate-900 leading-snug">${product.name}</h4>
-                            <div class="flex flex-wrap items-center gap-2 mt-1">
-                                <span class="text-xs font-semibold text-slate-500">
+                <div class="cart-item">
+                    <div class="cart-item-top">
+                        <div style="flex-grow:1;">
+                            <h4 class="cart-item-name">${product.name}</h4>
+                            <div class="cart-item-meta">
+                                <span class="cart-item-unit">
                                     ${formatPrice(pricing.effectiveUnitPrice, product.currency)} ${product.currency} c/u
                                 </span>
                                 ${pricing.discountRate > 0 ? `
-                                    <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md">
+                                    <span class="cart-item-discount">
                                         ${pricing.discountReason}
                                     </span>
                                 ` : ''}
                             </div>
                         </div>
-                        <button onclick="updateQuantity('${product.id}', -${qty})" title="Quitar producto" class="text-slate-400 hover:text-red-500 p-1 transition-colors">
-                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        <button onclick="updateQuantity('${product.id}', -${qty})" title="Quitar producto" class="cart-item-remove">
+                            <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </div>
 
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                        <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
-                            <button onclick="updateQuantity('${product.id}', -1)" class="w-8 h-8 rounded-lg bg-white hover:bg-red-50 text-slate-800 hover:text-red-600 font-extrabold text-base flex items-center justify-center shadow-2xs transition-colors">
+                    <div class="cart-item-bottom">
+                        <div class="cart-qty-ctrl">
+                            <button onclick="updateQuantity('${product.id}', -1)" class="cart-qty-btn minus">
                                 -
                             </button>
-                            <span class="w-9 text-center text-sm font-extrabold text-slate-900">${qty}</span>
-                            <button onclick="updateQuantity('${product.id}', 1)" class="w-8 h-8 rounded-lg bg-sgtBlue hover:bg-sgtDarkBlue text-white font-extrabold text-base flex items-center justify-center shadow-2xs transition-colors">
+                            <span class="cart-qty-number">${qty}</span>
+                            <button onclick="updateQuantity('${product.id}', 1)" class="cart-qty-btn plus">
                                 +
                             </button>
                         </div>
 
-                        <div class="text-right">
-                            ${pricing.saved > 0 ? `<span class="text-[11px] line-through text-slate-400 block">${formatPrice(pricing.standardUnitPrice * qty, product.currency)} ${product.currency}</span>` : ''}
-                            <span class="text-base font-extrabold text-slate-900">${formatPrice(pricing.subtotal, product.currency)} ${product.currency}</span>
+                        <div class="cart-item-total-wrap">
+                            ${pricing.saved > 0 ? `<span class="cart-item-old-total">${formatPrice(pricing.standardUnitPrice * qty, product.currency)} ${product.currency}</span>` : ''}
+                            <span class="cart-item-total">${formatPrice(pricing.subtotal, product.currency)} ${product.currency}</span>
                         </div>
                     </div>
                 </div>`;
             }).join('');
 
-            // Renderizar Total(es) en USD y/o CUP según los productos elegidos
             let totalHTMLParts = [];
             if (grandTotalUSD > 0 || grandTotalCUP === 0) {
-                totalHTMLParts.push(`<div><span class="text-2xl sm:text-3xl font-extrabold text-slate-900">$${grandTotalUSD.toFixed(2)}</span><span class="text-xs font-bold text-slate-500 ml-1">USD</span></div>`);
+                totalHTMLParts.push(`<div><span class="cart-total-amount">$${grandTotalUSD.toFixed(2)}</span><span class="cart-total-currency">USD</span></div>`);
             }
             if (grandTotalCUP > 0) {
-                totalHTMLParts.push(`<div><span class="text-xl sm:text-2xl font-extrabold text-sgtBlue">${grandTotalCUP.toLocaleString('es-ES')}</span><span class="text-xs font-bold text-slate-500 ml-1">CUP</span></div>`);
+                totalHTMLParts.push(`<div><span class="cart-total-cup">${grandTotalCUP.toLocaleString('es-ES')}</span><span class="cart-total-currency">CUP</span></div>`);
             }
             totalContainer.innerHTML = totalHTMLParts.join('');
 
@@ -1445,12 +3043,12 @@
                 overlay.classList.remove('hidden');
                 setTimeout(() => {
                     overlay.classList.remove('opacity-0');
-                    drawer.classList.remove('translate-x-full');
+                    drawer.classList.add('open');
                 }, 10);
                 document.body.style.overflow = 'hidden';
             } else {
                 overlay.classList.add('opacity-0');
-                drawer.classList.add('translate-x-full');
+                drawer.classList.remove('open');
                 setTimeout(() => {
                     overlay.classList.add('hidden');
                 }, 300);
@@ -1459,7 +3057,7 @@
         }
 
         // =========================================================================
-        // 7. ENVÍO DEL PEDIDO POR WHATSAPP (+53 55838064) SIN EMOJIS
+        // 7. ENVÍO DEL PEDIDO POR WHATSAPP
         // =========================================================================
         function checkoutViaWhatsApp() {
             const entries = Object.entries(cart).filter(([_, qty]) => qty > 0);
@@ -1505,17 +3103,17 @@
         }
 
         // =========================================================================
-        // 8. NOTIFICACIÓN TOAST Y MAPA LEAFLET (MARIANAO, LA HABANA)
+        // 8. NOTIFICACIÓN TOAST Y MAPA LEAFLET
         // =========================================================================
         let toastTimeout;
         function showToast(msg) {
             const toast = document.getElementById('toastNotification');
             const toastMsg = document.getElementById('toastMessage');
             toastMsg.textContent = msg;
-            toast.classList.remove('opacity-0');
+            toast.classList.add('show');
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
-                toast.classList.add('opacity-0');
+                toast.classList.remove('show');
             }, 2400);
         }
 
