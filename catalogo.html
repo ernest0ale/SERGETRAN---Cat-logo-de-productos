@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - SERGETRAN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="catalogo">
+
+    <div id="site-header"></div>
+
+    <main class="page-main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <div class="catalog-header mb-6">
+            <h1>Catálogo de Productos</h1>
+            <p>Pulsa sobre cualquier producto para ver su ficha técnica completa y ofertas mayoristas.</p>
+        </div>
+
+        <div class="filter-bar">
+            <div class="category-filters" id="categoryFilters">
+                <button onclick="setCategory('all')" data-cat="all" class="cat-btn active">
+                    <i class="fa-solid fa-border-all"></i> Todos
+                </button>
+                <button onclick="setCategory('aceites')" data-cat="aceites" class="cat-btn">
+                    <i class="fa-solid fa-oil-can"></i> Aceites y Lubricantes
+                </button>
+                <button onclick="setCategory('fluidos')" data-cat="fluidos" class="cat-btn">
+                    <i class="fa-solid fa-droplet"></i> Fluidos y Grasas
+                </button>
+                <button onclick="setCategory('baterias')" data-cat="baterias" class="cat-btn">
+                    <i class="fa-solid fa-car-battery"></i> Baterías
+                </button>
+                <button onclick="setCategory('filtros')" data-cat="filtros" class="cat-btn">
+                    <i class="fa-solid fa-filter"></i> Filtros
+                </button>
+            </div>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" oninput="renderProducts()"
+                       placeholder="Buscar aceite, filtro, DOT-3, batería...">
+            </div>
+        </div>
+
+        <div id="productsGrid" class="products-grid"></div>
+
+        <div id="emptySearchState" class="empty-state hidden">
+            <div class="empty-state-icon">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h3>No se encontraron productos</h3>
+            <p>Intenta con otro término o selecciona otra categoría.</p>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <div id="cart-ui"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

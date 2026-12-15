@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERGETRAN - Inicio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="inicio">
+
+    <!-- HEADER (se inyecta desde app.js para no repetir) -->
+    <div id="site-header"></div>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-shield-halved"></i> Distribuidora Oficial en La Habana
+                </div>
+                <h1 class="hero-title">Bienvenido a SERGETRAN</h1>
+                <p class="hero-text">
+                    Suministro especializado de lubricantes automotrices, fluidos de transmisión,
+                    grasas industriales, filtros originales y baterías con garantía. Atención directa
+                    para clientes minoristas y compras al por mayor.
+                </p>
+                <div class="hero-actions">
+                    <a href="catalogo.html" class="btn-gold">
+                        <i class="fa-solid fa-boxes-stacked"></i> Explorar Catálogo
+                    </a>
+                    <a href="contacto.html" class="btn-glass">
+                        <i class="fa-solid fa-location-dot" style="color: var(--sgt-gold);"></i> Cómo Llegar
+                    </a>
+                </div>
+            </div>
+
+            <div class="offers-card">
+                <h3 class="offers-title">
+                    <i class="fa-solid fa-tags"></i> Ofertas Mayoristas Vigentes
+                </h3>
+                <ul class="offers-list">
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span><strong>15% de descuento</strong> al adquirir desde 50 litros o 50 unidades en productos participantes.</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span><strong>20% de descuento</strong> al adquirir desde 60 litros o 60 unidades.</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span><strong>Hasta 5% de descuento</strong> en Filtro HC46 llevando más de 10 productos (mín. 8 USD).</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUÍA RÁPIDA -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+        <div class="section-header">
+            <span class="section-tag">Guía Rápida</span>
+            <h2 class="section-title">¿Cómo realizar tu pedido?</h2>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-icon blue">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </div>
+                <h3>1. Selecciona tus productos</h3>
+                <p>Ingresa al catálogo, consulta la ficha detallada de cada artículo y agrégalo a tu lista ajustando las cantidades con los controles <strong>- / +</strong>.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon amber">
+                    <i class="fa-solid fa-percent"></i>
+                </div>
+                <h3>2. Descuentos automáticos</h3>
+                <p>El sistema calcula automáticamente los descuentos por volumen (50L/60L o 50/60 unidades) y separa los totales en USD y CUP.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon green">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3>3. Confirma por WhatsApp</h3>
+                <p>Abre tu carrito en la esquina superior derecha y pulsa <strong>Comprar</strong> para enviar tu orden directa al <strong>+53 55838064</strong> y recoger en Marianao.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div id="site-footer"></div>
+
+    <!-- CARRITO (se inyecta desde app.js) -->
+    <div id="cart-ui"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
